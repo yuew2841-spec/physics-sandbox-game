@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tumbleworks: a hands-on 2D physics sandbox. Build towers, bridges, catapults and carts from planks, crates, balls, ropes and bombs, then knock them down.">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Tumbleworks physics sandbox: build with planks, crates, balls, ropes and bombs, then knock it all down"></canvas>
+
+<header id="toolbar" aria-label="Build toolbar">
+  <span class="brand">TUMBLEWORKS</span>
+  <button class="tool active" data-tool="select" title="Select and drag parts (1)"><span class="glyph">✥</span>Select</button>
+  <button class="tool" data-tool="plank" title="Drag to aim a plank (2)"><span class="glyph">▬</span>Plank</button>
+  <button class="tool" data-tool="crate" title="Wooden crate (3)"><span class="glyph">▣</span>Crate</button>
+  <button class="tool" data-tool="ball" title="Steel ball (4)"><span class="glyph">●</span>Ball</button>
+  <button class="tool" data-tool="wheel" title="Wheel (5)"><span class="glyph">◉</span>Wheel</button>
+  <button class="tool" data-tool="rope" title="Rope (6)"><span class="glyph">∿</span>Rope</button>
+  <button class="tool" data-tool="spring" title="Spring (7)"><span class="glyph">∿∿</span>Spring</button>
+  <button class="tool" data-tool="bomb" title="Bomb: click it to light the fuse (8)"><span class="glyph">✹</span>Bomb</button>
+  <button class="tool" data-tool="thruster" title="Thruster: click it to fire (9)"><span class="glyph">▲</span>Thruster</button>
+  <span id="tool-name" class="tool-name">Select / drag</span>
+</header>
+
+<aside id="hud" aria-label="Sandbox stats">
+  <div><span class="label">Parts</span><span id="stat-parts">0</span></div>
+  <div><span class="label">Toppled</span><span id="stat-fallen">0</span></div>
+  <div><span class="label">Best flight</span><span id="stat-flight">0 px</span></div>
+  <div><span class="label">Score</span><span id="stat-score">0</span></div>
+</aside>
+
+<div id="selection-panel" class="hidden" aria-label="Selected part">
+  <span id="sel-kind">Plank</span>
+  <button id="sel-pin">Pin</button>
+  <button id="sel-dup">Duplicate</button>
+  <button id="sel-delete">Delete</button>
+</div>
+
+<footer id="dock" aria-label="Presets and controls">
+  <div id="presets">
+    <span class="dock-label">Build:</span>
+    <button class="preset" data-preset="tower">Tower</button>
+    <button class="preset" data-preset="bridge">Bridge</button>
+    <button class="preset" data-preset="catapult">Catapult</button>
+    <button class="preset" data-preset="cart">Cart</button>
+    <button class="preset" data-preset="house">House</button>
+  </div>
+  <div id="controls">
+    <button id="play-btn">⏸ Pause</button>
+    <button id="slow-btn">Slow-mo</button>
+    <label class="gravity">Gravity <input id="gravity" type="range" min="200" max="3000" step="50" value="1400"> <span id="gravity-val">1×</span></label>
+    <button id="boom-btn">💥 Detonate all</button>
+    <button id="undo-btn">Undo</button>
+    <button id="clear-btn">Clear</button>
+    <button id="mute-btn">🔊 Sound</button>
+    <button id="help-btn">Help</button>
+  </div>
+</footer>
+
+<section id="title-panel" class="overlay" aria-label="Welcome">
+  <div class="panel">
+    <h1>TUMBLEWORKS</h1>
+    <p class="tagline">A hands-on physics sandbox. Build it tall, then knock it down.</p>
+    <p>Pick a part from the toolbar and click to place it. Drag a plank to aim it.
+       Click a bomb to light its fuse, click a thruster to fire it, and press
+       <b>B</b> to blow every bomb at once. Pin parts to hold them still, or let
+       gravity do its worst.</p>
+    <div class="row">
+      <button id="start-btn" class="big">Start building</button>
+      <button id="title-help">How to play</button>
+    </div>
+  </div>
+</section>
+
+<section id="help-panel" class="overlay hidden" aria-label="How to play">
+  <div class="panel">
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Build:</b> pick a tool (keys 1–9), click to place. Drag with the plank tool to set its angle and length.</li>
+      <li><b>Move:</b> with Select, drag any part. Click a bomb to light its fuse, click a thruster to fire it.</li>
+      <li><b>Edit:</b> right-click a part to delete it. With a part selected: <b>P</b> pins it, <b>D</b> duplicates it, <b>Delete</b> removes it.</li>
+      <li><b>Play:</b> <b>Space</b> pauses, <b>B</b> detonates all bombs, <b>T</b> toggles every thruster, <b>Ctrl+Z</b> undoes, <b>H</b> shows this panel.</li>
+      <li><b>Goal:</b> there is no finish line — build the tallest tower, the longest bridge, the fastest cart, then break it and beat your score.</li>
+    </ul>
+    <button id="help-close" class="big">Got it</button>
+  </div>
+</section>
+
+<section id="pause-panel" class="overlay hidden" aria-label="Paused">
+  <div class="panel">
+    <h2>Paused</h2>
+    <p>The world is holding its breath. Press Space or Resume to let it fall again.</p>
+    <button id="resume-btn" class="big">Resume</button>
+  </div>
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+<script type="module">
+  import { createGame } from './src/main.js';
+  createGame(document.getElementById('game'));
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+/* Tumbleworks: plain page chrome around the canvas. System fonts only,
+   no images, no network requests. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #a8c8e0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #2b2f33;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(43, 47, 51, 0.25);
+  border-radius: 8px;
+  background: #fffdf6;
+  color: #2b2f33;
+  padding: 6px 10px;
+}
+
+button:hover { background: #f3ead2; }
+button:focus-visible {
+  outline: 3px solid #2f7de1;
+  outline-offset: 1px;
+}
+button.active {
+  background: #2f7de1;
+  border-color: #2f7de1;
+  color: #fff;
+}
+
+/* ---- top toolbar ---- */
+#toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(255, 253, 246, 0.94);
+  border-bottom: 2px solid #b07d3f;
+  box-shadow: 0 2px 8px rgba(30, 40, 50, 0.18);
+  z-index: 5;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8a5f2c;
+  margin-right: 6px;
+  font-size: 17px;
+}
+
+.tool .glyph {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 15px;
+}
+
+.tool-name {
+  margin-left: auto;
+  font-size: 13px;
+  color: #6b6f73;
+  font-style: italic;
+}
+
+/* ---- stats ---- */
+#hud {
+  position: fixed;
+  top: 64px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 253, 246, 0.92);
+  border: 1px solid rgba(43, 47, 51, 0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  z-index: 5;
+  min-width: 150px;
+}
+
+#hud div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#hud .label { color: #6b6f73; }
+#hud span:last-child { font-weight: 700; }
+
+/* ---- selection ---- */
+#selection-panel {
+  position: fixed;
+  left: 12px;
+  bottom: 84px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 253, 246, 0.94);
+  border: 1px solid #2f7de1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(30, 40, 50, 0.18);
+}
+
+#sel-kind { font-weight: 700; margin-right: 4px; }
+
+/* ---- bottom dock ---- */
+#dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 253, 246, 0.94);
+  border-top: 2px solid #b07d3f;
+  z-index: 5;
+  flex-wrap: wrap;
+}
+
+#presets, #controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dock-label {
+  font-weight: 700;
+  color: #8a5f2c;
+  font-size: 14px;
+}
+
+.preset { background: #e8f0e2; }
+.preset:hover { background: #d5e5c9; }
+
+#boom-btn { background: #fbe3e0; border-color: #c94f3d; }
+#boom-btn:hover { background: #f6cfc9; }
+
+.gravity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6b6f73;
+}
+
+.gravity input { width: 110px; accent-color: #b07d3f; }
+
+/* ---- overlays ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 40, 50, 0.45);
+  z-index: 10;
+}
+
+.panel {
+  background: #fffdf6;
+  border: 2px solid #b07d3f;
+  border-radius: 14px;
+  padding: 28px 32px;
+  max-width: 560px;
+  width: calc(100% - 40px);
+  box-shadow: 0 12px 40px rgba(20, 30, 40, 0.35);
+}
+
+.panel h1 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  color: #8a5f2c;
+}
+
+.panel h2 { margin: 0 0 10px; color: #8a5f2c; }
+.panel p { line-height: 1.55; }
+.tagline { font-size: 17px; font-weight: 600; color: #4a5560; }
+.panel ul { line-height: 1.7; padding-left: 20px; }
+.panel .row { display: flex; gap: 10px; margin-top: 18px; }
+
+.big {
+  background: #2f7de1;
+  border-color: #2f7de1;
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 18px;
+  font-size: 16px;
+}
+
+.big:hover { background: #2568bd; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 900px) {
+  .tool-name { display: none; }
+  #hud { top: 108px; }
+}
